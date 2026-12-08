@@ -1,0 +1,29 @@
+<h1>Companies</h1>
+
+@if (companies$ | async; as companies) {
+  @for (company of companies; track company.id) {
+    <article class="company">
+      <h2>{{ company.companyName }}</h2>
+      <dl>
+        <dt>Email</dt><dd>{{ company.email }}</dd>
+        @if (company.phone) { <dt>Phone</dt><dd>{{ company.phone }}</dd> }
+        @if (company.companyCode) { <dt>Company code</dt><dd>{{ company.companyCode }}</dd> }
+        @if (company.vatCode) { <dt>VAT code</dt><dd>{{ company.vatCode }}</dd> }
+        @if (company.address) { <dt>Address</dt><dd>{{ company.address }}</dd> }
+      </dl>
+      <div class="contacts">
+        @for (c of company.contacts; track $index) {
+          <div class="contact">
+            <strong>{{ c.firstName }} {{ c.lastName }}</strong>
+            @if (c.position) { <span>{{ c.position }}</span> }
+            @if (c.phone) { <span>{{ c.phone }}</span> }
+          </div>
+        }
+      </div>
+    </article>
+  } @empty {
+    <p>No companies yet.</p>
+  }
+} @else {
+  <p>Loading…</p>
+}

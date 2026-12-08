@@ -1,0 +1,113 @@
+<form class="card" [formGroup]="form" (ngSubmit)="register()" novalidate>
+  <h1>Register company</h1>
+
+  <div class="grid">
+    <label class="field">
+      <span>Company name *</span>
+      <input formControlName="companyName" [class.invalid]="showError(form.controls.companyName)" />
+      @if (showError(form.controls.companyName)) {
+        <small class="error">
+          @if (form.controls.companyName.hasError('required')) { Company name is required }
+          @else { Company name must be 2–30 characters }
+        </small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Email *</span>
+      <input type="email" formControlName="email" [class.invalid]="showError(form.controls.email)" />
+      @if (showError(form.controls.email)) {
+        <small class="error">
+          @if (form.controls.email.hasError('required')) { Email is required } @else { Invalid email }
+        </small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Company code</span>
+      <input formControlName="companyCode" inputmode="numeric" [class.invalid]="showError(form.controls.companyCode)" />
+      @if (showError(form.controls.companyCode)) {
+        <small class="error">Only numbers allowed</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>VAT registration code</span>
+      <input formControlName="vatCode" placeholder="LT123456789" [class.invalid]="showError(form.controls.vatCode)" />
+      @if (showError(form.controls.vatCode)) {
+        <small class="error">VAT code must be numbers or LT followed by numbers</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Phone</span>
+      <input type="tel" formControlName="phone" placeholder="+37065312345" [class.invalid]="showError(form.controls.phone)" />
+      @if (showError(form.controls.phone)) {
+        <small class="error">Phone must look like +37065312345</small>
+      }
+    </label>
+
+    <label class="field">
+      <span>Address</span>
+      <input formControlName="address" />
+    </label>
+  </div>
+
+  <section>
+    <div class="section-head">
+      <h2>Contacts</h2>
+      <button type="button" class="btn secondary" (click)="addContact()">+ Add contact</button>
+    </div>
+
+    <div formArrayName="contacts" class="contacts">
+      @for (contact of contacts.controls; track contact; let i = $index) {
+        <fieldset class="contact-card" [formGroupName]="i">
+          <legend>Contact {{ i + 1 }}</legend>
+
+          <label class="field">
+            <span>First name *</span>
+            <input formControlName="firstName" [class.invalid]="showError(contact.get('firstName'))" />
+            @if (showError(contact.get('firstName'))) {
+              <small class="error">First name is required (min 2 characters)</small>
+            }
+          </label>
+
+          <label class="field">
+            <span>Last name *</span>
+            <input formControlName="lastName" [class.invalid]="showError(contact.get('lastName'))" />
+            @if (showError(contact.get('lastName'))) {
+              <small class="error">Last name is required (min 2 characters)</small>
+            }
+          </label>
+
+          <label class="field">
+            <span>Position</span>
+            <input formControlName="position" />
+          </label>
+
+          <label class="field">
+            <span>Phone</span>
+            <input type="tel" formControlName="phone" placeholder="+37065312345" [class.invalid]="showError(contact.get('phone'))" />
+            @if (showError(contact.get('phone'))) {
+              <small class="error">Phone must look like +37065312345</small>
+            }
+          </label>
+
+          <button type="button" class="btn danger" (click)="removeContact(i)" [disabled]="contacts.length === 1">
+            Remove
+          </button>
+        </fieldset>
+      }
+    </div>
+  </section>
+
+  @if (message(); as msg) {
+    <p class="alert" [class.success]="msg.type === 'success'" [class.failure]="msg.type === 'error'" role="status">
+      {{ msg.text }}
+    </p>
+  }
+
+  <button type="submit" class="btn primary" [disabled]="saving()">
+    {{ saving() ? 'Saving…' : 'Register' }}
+  </button>
+</form>
