@@ -8,7 +8,6 @@ const PHONE = /^\+\d{9,11}$/;
   selector: 'app-company-form',
   imports: [ReactiveFormsModule],
   templateUrl: './company-form.html',
-  styleUrl: './company-form.scss',
 })
 export class CompanyFormComponent {
   private fb = inject(FormBuilder).nonNullable;
