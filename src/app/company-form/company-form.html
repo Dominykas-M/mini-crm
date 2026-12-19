@@ -1,0 +1,69 @@
+<form [formGroup]="form" (ngSubmit)="register()" novalidate>
+  <h1>Register a company</h1>
+
+  <label for="companyName">Company name</label>
+  <input id="companyName" formControlName="companyName" />
+  @if (showError('companyName')) {
+    <p class="error">Company name must be 2–30 characters</p>
+  }
+
+  <label for="companyCode">Company code</label>
+  <input id="companyCode" formControlName="companyCode" inputmode="numeric" />
+  @if (showError('companyCode')) {
+    <p class="error">Company code must contain digits only</p>
+  }
+
+  <label for="vatCode">VAT registration code</label>
+  <input id="vatCode" formControlName="vatCode" />
+  @if (showError('vatCode')) {
+    <p class="error">VAT code must be digits only, or LT followed by digits</p>
+  }
+
+  <label for="address">Address</label>
+  <input id="address" formControlName="address" />
+
+  <label for="email">Email address</label>
+  <input id="email" type="email" formControlName="email" />
+  @if (showError('email')) {
+    <p class="error">
+      {{ form.controls.email.hasError('required') ? 'Email address is required' : 'Enter a valid email address' }}
+    </p>
+  }
+
+  <label for="phone">Phone number</label>
+  <input id="phone" type="tel" formControlName="phone" placeholder="+37065312345" />
+  @if (showError('phone')) {
+    <p class="error">Phone number must look like +37065312345 (10–12 characters)</p>
+  }
+
+  <h2>Contacts</h2>
+  <div formArrayName="contacts">
+    @for (contact of contacts.controls; track contact; let i = $index) {
+      <fieldset [formGroupName]="i">
+        <legend>Contact {{ i + 1 }}</legend>
+
+        <label [for]="'firstName' + i">First name</label>
+        <input [id]="'firstName' + i" formControlName="firstName" />
+
+        <label [for]="'lastName' + i">Last name</label>
+        <input [id]="'lastName' + i" formControlName="lastName" />
+
+        <label [for]="'position' + i">Position</label>
+        <input [id]="'position' + i" formControlName="position" />
+
+        <label [for]="'contactPhone' + i">Phone number</label>
+        <input [id]="'contactPhone' + i" type="tel" formControlName="phone" placeholder="+37065312345" />
+        @if (showError(['contacts', i, 'phone'])) {
+          <p class="error">Phone number must look like +37065312345 (10–12 characters)</p>
+        }
+
+        <button type="button" class="secondary" (click)="removeContact(i)" [disabled]="contacts.length === 1">
+          Remove
+        </button>
+      </fieldset>
+    }
+  </div>
+  <button type="button" class="secondary" (click)="addContact()">Add contact</button>
+
+  <button type="submit" class="primary">Register</button>
+</form>
